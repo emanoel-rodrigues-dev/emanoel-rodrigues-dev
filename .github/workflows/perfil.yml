@@ -1,0 +1,68 @@
+name: Atualizar perfil
+
+# Todo dia busca as contribuições do último ano e gera de novo a Ficha, o Rock, o Pac-Man, os Invasores, o Flappy
+# e os textos alternativos do README. Fases e contato não dependem dos dados e só mudam quando os scripts mudam.
+on:
+  schedule:
+    - cron: "17 4 * * *" # 01:17 em Brasília
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/*.mjs"
+      - "scripts/README.modelo.md"
+      - "scripts/fontes/**"
+      - "scripts/fotos/**"
+
+concurrency:
+  group: atualizar-perfil
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  gerar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # sem dados confiáveis, para aqui e nada muda no perfil
+      - name: Buscar contribuições
+        run: node scripts/dados.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      # cada gerador só grava o SVG quando termina bem; se um falhar, os outros seguem e ele fica com o de ontem
+      - name: Gerar SVGs e README
+        run: |
+          falhas=""
+          for s in ficha jogos pacman readme; do
+            echo "::group::$s"
+            node "scripts/$s.mjs" || falhas="$falhas $s"
+            echo "::endgroup::"
+          done
+          command -v xmllint >/dev/null || sudo apt-get install -y -qq libxml2-utils >/dev/null
+          for f in assets/*.svg; do xmllint --noout "$f" || { git checkout -- "$f"; falhas="$falhas $f"; }; done
+          echo "FALHAS=$falhas" >> "$GITHUB_ENV"
+
+      - name: Publicar
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets README.md scripts/cal.json
+          if git diff --cached --quiet; then echo "nada mudou"; else
+            git commit -m "chore: atualizar perfil com as contribuições de hoje"
+            git push
+          fi
+
+      - name: Avisar falhas
+        if: env.FALHAS != ''
+        run: |
+          echo "::error::falharam:$FALHAS (ficaram com a versão anterior)"
+          exit 1
