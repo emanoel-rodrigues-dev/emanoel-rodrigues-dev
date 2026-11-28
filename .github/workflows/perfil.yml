@@ -1,10 +1,11 @@
 name: Atualizar perfil
 
-# Todo dia busca as contribuições do último ano e gera de novo a Ficha, o Rock, o Pac-Man, os Invasores, o Flappy
-# e os textos alternativos do README. Fases e contato não dependem dos dados e só mudam quando os scripts mudam.
+# A cada 6 horas busca as contribuições do último ano e gera de novo todas as peças e os textos alternativos do README,
+# para o número das peças ficar perto do gráfico do perfil (o GitHub costuma atrasar o horário agendado).
+# Fases e contato não dependem dos dados: saem iguais e só entram no commit quando os scripts mudam.
 on:
   schedule:
-    - cron: "17 4 * * *" # 01:17 em Brasília
+    - cron: "17 */6 * * *"
   workflow_dispatch:
   push:
     branches: [main]
@@ -26,9 +27,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 22
 
@@ -38,11 +39,11 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      # cada gerador só grava o SVG quando termina bem; se um falhar, os outros seguem e ele fica com o de ontem
+      # cada gerador só grava o SVG quando termina bem; se um falhar, os outros seguem e ele fica com o anterior
       - name: Gerar SVGs e README
         run: |
           falhas=""
-          for s in ficha jogos pacman readme; do
+          for s in ficha fases contato jogos pacman readme; do
             echo "::group::$s"
             node "scripts/$s.mjs" || falhas="$falhas $s"
             echo "::endgroup::"
@@ -51,15 +52,19 @@ jobs:
           for f in assets/*.svg; do xmllint --noout "$f" || { git checkout -- "$f"; falhas="$falhas $f"; }; done
           echo "FALHAS=$falhas" >> "$GITHUB_ENV"
 
+      # se alguém deu push enquanto o Action rodava, refaz o commit em cima (rebase) e tenta de novo
       - name: Publicar
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets README.md scripts/cal.json
-          if git diff --cached --quiet; then echo "nada mudou"; else
-            git commit -m "chore: atualizar perfil com as contribuições de hoje"
-            git push
-          fi
+          git add assets README.md scripts/cal.json scripts/fases-lista.html
+          if git diff --cached --quiet; then echo "nada mudou"; exit 0; fi
+          git commit -m "chore: atualizar perfil com as contribuições de hoje"
+          for tentativa in 1 2 3; do
+            git push && exit 0
+            git pull --rebase || { git rebase --abort; echo "::error::conflito ao refazer o commit"; exit 1; }
+          done
+          echo "::error::push recusado 3 vezes"; exit 1
 
       - name: Avisar falhas
         if: env.FALHAS != ''
