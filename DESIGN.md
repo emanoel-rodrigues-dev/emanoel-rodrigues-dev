@@ -91,7 +91,7 @@ O meio é fixo e manda em tudo: README do GitHub, sem CSS nem JS na página. Cad
 - Verde-água para o que é dado e acerto; amarelo só para recorde e destaque.
 - Mecânica de jogo de verdade (perspectiva exata, multiplicador, notas perdidas), visual próprio.
 - Placar sempre igual às contribuições reais; multiplicadores aparecem mas não somam.
-- Versão de celular por `@media (max-width:500px)` dentro de cada SVG.
+- Versão de celular por `@media (max-width:720px)` dentro de cada SVG: vale no celular e também nas telas de ~1013 a ~1220 px, em que o GitHub estreita a coluna para ~590 px e o desenho de computador ficaria pequeno demais (o Pac-Man segue em 500 px).
 
 ## Colors
 
@@ -101,7 +101,7 @@ Uma tela grafite quase preta, um verde-água que carrega os dados e um amarelo d
 - **Verde-água de dado** (agua): notas, barras de XP, pontos do calendário, botão que acende no acerto. A escala de intensidade das contribuições vai de **água funda** (agua-funda) e **água média** (agua-media) até **menta** (menta) nos dias maiores; a menta também é a cor da chama e da faísca do acerto.
 
 ### Secondary
-- **Amarelo recorde** (recorde): o recorde de 59 em 15/10, a fase atual, o cursor P1, o multiplicador ×4, "PRESSIONE START" e o "Continuar?". Sobre fundo próprio escuro e quente (recorde-fundo) na placa de recorde.
+- **Amarelo recorde** (recorde): o dia recorde do ano, a fase atual, o cursor P1, o multiplicador ×4, "PRESSIONE START" e o "Continuar?". Sobre fundo próprio escuro e quente (recorde-fundo) na placa de recorde.
 
 ### Tertiary
 - **Coral de erro** (coral): só a nota perdida (semana sem contribuição) e o anel que pisca quando a sequência quebra. Nunca em texto nem em fundo.
@@ -128,19 +128,19 @@ Uma tela grafite quase preta, um verde-água que carrega os dados e um amarelo d
 - **Display** (700, 30 a 34 px, -0.02em): nome na Ficha, nome da fase, mês tocando.
 - **Title** (700, 16 px, -0.01em): título de cada peça ("Escolha sua fase", "Rock de contribuições"), em letra normal.
 - **Body** (400, 15 px): descrição da fase, formação.
-- **Data** (Geist Mono 600, 19 a 34 px): placares de odômetro, sequência, 1.012.
+- **Data** (Geist Mono 600, 19 a 34 px): placares de odômetro, sequência, total de contribuições.
 - **Label** (Geist Mono 400, 11 px, 0.12em, caixa alta): rótulos curtos (PONTOS, RECORDE, SEQUÊNCIA, TOCANDO).
 
 ### Named Rules
 **The Few Labels Rule.** Rótulo mono em caixa alta só onde nomeia um número do placar. Título de peça é sempre em letra normal, nunca em caixa alta espaçada.
 
-**The 9 px Floor Rule.** No celular (coluna de ~330 a 360 px), todo texto que precisa ser lido fica com cerca de 9 px efetivos (8,6 px a 330 de largura): 22 px ou mais no desenho de 840 px. O que não cabe nesse tamanho é escondido no celular, nunca encolhido.
+**The 9 px Floor Rule.** No celular o GitHub dá ao README a largura da tela menos 82 px: cerca de 308 px no iPhone e de 278 a 330 px nos Androids. Todo texto que precisa ser lido tem 25 a 26 px ou mais no desenho de 840 px (cerca de 9 px a 308 e 8,3 px a 278); a única exceção são os números dentro dos canos do Flappy (23 px, o limite da largura do cano). O que não cabe nesse tamanho é escondido no celular, nunca encolhido.
 
 ## Layout
 
-Cada peça é uma tela de 840 px de largura de desenho, altura própria (256 a 428 px), margem interna de 28 px. O README empilha as peças numa coluna: Ficha, Fases, a lista "Ver as fases com calma" em texto, Rock de contribuições, "Mais jogos" (Invasores, Flappy, Pac-Man) em `<details>`, e "Continuar?" com três botões lado a lado (32% cada).
+Cada peça é uma tela de 840 px de largura de desenho, altura própria (256 a 428 px), margem interna de 28 px. O README empilha as peças numa coluna: Ficha, Fases, a lista "Ver as fases com calma" em texto, Rock de contribuições, Pac-Man, "Mais jogos" (Invasores e Flappy) em `<details>`, e "Continuar?" com três botões lado a lado (32% cada).
 
-No celular, cada SVG troca de composição pela própria media query: legendas somem, rótulos e números crescem, a Ficha esconde HABILIDADES, FORMAÇÃO e PRESSIONE START, as Fases mostram só os nomes, e a faixa de recorde muda de lugar.
+No celular, cada SVG troca de composição pela própria media query: legendas somem, rótulos e números crescem, a Ficha esconde HABILIDADES, FORMAÇÃO e PRESSIONE START (as habilidades viram até 3 linhas de texto; o que não cabe fica só no computador), as Fases mostram só os nomes e o painel põe o período numa linha própria, e a faixa de recorde muda de lugar. O Pac-Man ganha uma câmera: o labirinto aproxima 1,75× e acompanha o Pac na horizontal (cortando direto no túnel), e o placar fica numa linha só.
 
 ### Named Rules
 **The Real Data Rule.** Todo número vem do calendário de contribuições (via API, regerado todo dia) ou do currículo. Número inventado não entra, nem como enfeite.
@@ -161,7 +161,7 @@ Cantos suavemente arredondados: telas com 16 px, cartões, placas e botões com 
 ## Components
 
 ### Buttons
-- **Botão de contato** (Portfólio, LinkedIn, E-mail): cartão escuro com rótulo pequeno e o endereço embaixo, seta no canto. É uma imagem dentro de um link do markdown; não tem estado de hover próprio.
+- **Botão de contato** (Portfólio, LinkedIn, E-mail): cartão escuro com rótulo pequeno e o endereço embaixo, seta no canto. Proporção 2:1: 44 px ou mais de altura em celular de 360 px para cima. É uma imagem dentro de um link do markdown; não tem estado de hover próprio.
 
 ### Chips
 - **Chip de habilidade e de tipo de fase**: cartão escuro com borda fina e texto mono. No celular as habilidades viram uma linha de texto com pontos.
@@ -169,6 +169,7 @@ Cantos suavemente arredondados: telas com 16 px, cartões, placas e botões com 
 ### Cards / Containers
 - **Tela de jogo**: o contêiner de toda peça. Fundo de tela, borda fina, cantos de 16 px.
 - **Cartão de fase**: 45 px de altura, nome em display pequeno, "FASE n" e período em mono, cadeado nas de código privado.
+- **Painel da fase**: nome em display e, embaixo, cargo e período numa linha mono, com o período em amarelo só na fase atual. Sem rótulo acima do nome.
 
 ### Navigation
 - **Cursor P1**: moldura amarela que passa de fase em fase, com a etiqueta "P1 ▾" sólida no canto (escondida no celular).
@@ -183,8 +184,8 @@ Cantos suavemente arredondados: telas com 16 px, cartões, placas e botões com 
 ### Do:
 - **Do** gerar toda peça a partir do calendário real e conferir que os números batem com a API.
 - **Do** dar a cada peça `@media (prefers-reduced-motion:reduce)` com um quadro parado completo, sem esconder conteúdo.
-- **Do** conferir cada SVG com `xmllint`, como `<img>` no Chromium, no WebKit e no Firefox, e a 330 px de largura.
-- **Do** usar mecânica de jogo de verdade (perspectiva exata, notas perdidas, multiplicador) com visual próprio.
+- **Do** conferir cada SVG com `xmllint`, como `<img>` no Chromium, no WebKit e no Firefox, e a 308 e 278 px de largura.
+- **Do** usar mecânica de jogo de verdade (perspectiva exata, notas perdidas, multiplicador; nos Invasores, um tiro por invasor e a marcha que acelera; no Flappy, gravidade e batida de asa) com visual próprio.
 
 ### Don't:
 - **Don't** inventar número, hash, sinal ou métrica que não venha dos dados.
@@ -192,4 +193,4 @@ Cantos suavemente arredondados: telas com 16 px, cartões, placas e botões com 
 - **Don't** usar rótulo mono em caixa alta espaçada como título de peça, nem rótulo acima de rótulo.
 - **Don't** pôr frutas, itens ou bônus que deem pontos que não são contribuições.
 - **Don't** usar mapa de linhas, foto em pixel art, nem texto com logos (recusados pelo dono).
-- **Don't** mostrar Luga Energy, MetaMundi, BitGov, CCLI nem Eletrotécnica.
+- **Don't** citar empresa, projeto ou formação que não esteja nas 11 fases ou na Ficha.
