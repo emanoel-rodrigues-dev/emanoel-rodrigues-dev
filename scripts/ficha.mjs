@@ -50,7 +50,7 @@ function ficha() {
   skills.forEach((s, i) => {
     const w = s.length * 7.3 + 22;
     if (x + w > W - 28) { x = 258; y += 30; }
-    chips += `<g class="o ch" style="animation-name:${A.once(0.5 + i * 0.1, { dy: 0 })}"><rect x="${x}" y="${y}" width="${w}" height="22" rx="4" fill="#171b22" stroke="#2b313a"/><text class="m" x="${x + 11}" y="${y + 15}" style="font-size:12px" fill="${C.ink}">${s}</text></g>`;
+    chips += `<g class="o ch" style="animation-name:${A.once(0.1 + i * 0.045, { dy: 0 })}"><rect x="${x}" y="${y}" width="${w}" height="22" rx="4" fill="#171b22" stroke="#2b313a"/><text class="m" x="${x + 11}" y="${y + 15}" style="font-size:12px" fill="${C.ink}">${s}</text></g>`;
     x += w + 6;
   });
   const linhasMob = []; let cur = '';
@@ -124,7 +124,8 @@ function ficha() {
   const classe = `<rect class="a ia-b" style="animation-name:${iaBrilho}" opacity="0" x="${iaX - 3}" y="120" width="${4 * ADV + 6}" height="17" rx="4" fill="${C.t}"/>
   <text class="m cl a ia-a" style="font-size:13px;animation-name:${degrau('opacity:0', 'opacity:1')};animation-timing-function:steps(1)" x="258" y="132" fill="${C.muted}">classe <tspan fill="${C.ink}" font-weight="600">Full Stack</tspan>  ·  web e SaaS</text>
   <text class="m cl a ia-b" style="font-size:13px;animation-name:${degrau('opacity:1', 'opacity:0')};animation-timing-function:steps(1)" opacity="0" x="258" y="132" fill="${C.muted}">classe <tspan fill="${C.ink}" font-weight="600">Full Stack</tspan> <tspan fill="${C.t}" font-weight="700">+ IA</tspan>  ·  web e SaaS</text>`;
-  const xpBar = A.add(`0%,${A.pct(0.2)}%{transform:scaleX(0)}${A.pct(1.8)}%,100%{transform:scaleX(1)}`);
+  // a ficha fica completa antes de 1 s (chips até ~0,95 s, barra até 0,8 s): ninguém vê a ficha vazia ao abrir
+  const xpBar = A.add(`0%,${A.pct(0.1)}%{transform:scaleX(0)}${A.pct(0.8)}%,100%{transform:scaleX(1)}`);
   const body = `
   <text class="m p1" x="${W - 28}" y="42" text-anchor="end" style="font-size:11px" fill="${C.dim}">P1</text>
   <rect class="a" style="animation-name:${molduraId}" x="${px - 4}" y="${py - 4}" width="${ps + 8}" height="${ps + 8}" rx="6" fill="none" stroke="${C.y}" stroke-width="2"/>

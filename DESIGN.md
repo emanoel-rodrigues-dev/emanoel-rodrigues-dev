@@ -173,7 +173,7 @@ Cantos suavemente arredondados: telas com 16 px, cartões, placas e botões com 
 
 ### Navigation
 - **Cursor P1**: moldura amarela que passa de fase em fase, com a etiqueta "P1 ▾" sólida no canto (escondida no celular).
-- **Espera da fase atual**: a imagem começa a animar quando a página abre, não quando a pessoa chega nela. Na primeira volta, a fase atual (Qintess) segura uns 10 s com a contagem "próxima fase em 10…1" no rodapé do painel (cinza dos rótulos, alinhada ao rodapé) e o primeiro tracinho da barra enchendo devagar; nada pisca, porque piscar parece travado. Da segunda volta em diante, o ciclo é o normal.
+- **Espera da fase atual**: a imagem começa a animar quando a página abre, não quando a pessoa chega nela. Na primeira volta, a fase atual (Qintess) segura uns 10 s com a contagem "próxima fase em 10…1" no rodapé do painel (cinza dos rótulos, alinhada ao rodapé) e o primeiro tracinho da barra enchendo devagar; nada pisca, porque piscar parece travado. Da segunda volta em diante, o ciclo é o normal. Os 10 s são de propósito e não devem ser reduzidos: é o tempo de ver, lá em cima, a troca dos avatares da Ficha.
 
 ### Placar de fliperama
 - **Placar**: rótulo mono em cima, número em odômetro embaixo. PONTOS à esquerda (sempre as contribuições reais), RECORDE à direita (fixo, como o HI-SCORE). A placa e a faixa amarela de recorde são o evento do clímax e ficam uns 3 s na tela, continuando no começo da volta seguinte.
