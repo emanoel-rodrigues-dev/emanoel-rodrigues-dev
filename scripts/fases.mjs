@@ -17,12 +17,12 @@ const wrap = (s, n) => { const out = []; let line = ''; for (const w of s.split(
 const PRIV = true;
 const EXP = [
   { n: 'Qintess', s: 'Analista Desenvolvedor I', p: 'set 2026 até hoje', k: 'emprego', priv: PRIV, d: 'Desenvolvimento e evolução do aplicativo SEI.', tags: ['em andamento'] },
-  { n: 'PanicBoard', url: 'https://github.com/emanoel-rodrigues-dev/panicboard', s: 'código aberto', p: 'nov 2026', k: 'projeto próprio', priv: false, d: 'Quadro de demandas para quem toca vários projetos, que reage quando um prazo aperta.', tags: ['TypeScript', 'Supabase', 'Playwright'] },
+  { n: 'PanicBoard', url: 'https://github.com/emanoel-rodrigues-dev/panicboard', demo: 'https://emanoel-rodrigues-dev.github.io/panicboard/', s: 'código aberto', p: 'nov 2026', k: 'projeto próprio', priv: false, d: 'Quadro de demandas para quem toca vários projetos, que reage quando um prazo aperta.', tags: ['React', 'TypeScript', 'Supabase'] },
   { n: 'ACT', s: 'Analista de Suporte', p: 'ago a set 2026', k: 'emprego', priv: false, d: 'Analista de suporte em regime CLT, antes de entrar na Qintess.', tags: ['suporte'] },
   { n: 'APRECIA', s: 'DARM Labs · líder técnico', p: 'ago 2026', k: 'P&D', priv: PRIV, d: 'Precificação e recomendação de promoções para farmácias: arquitetura, dashboards, alertas e integrações.', tags: ['liderança', 'arquitetura', 'IA'] },
   { n: 'RHIA', s: 'IFCE', p: 'jul a ago 2026', k: 'P&D', priv: PRIV, d: 'Plataforma de RH com IA para recrutamento, triagem, entrevistas automatizadas e ranking de candidatos.', tags: ['IA', 'APIs', 'LGPD'] },
   { n: 'Minha Grana', s: 'finanças pessoais', p: 'abr a jun 2026', k: 'projeto próprio', priv: PRIV, d: 'Finanças pessoais com dashboard, contas a pagar e receber, cartões com parcelas e projeção de 30 dias.', tags: ['React', 'Supabase', 'gráficos'] },
-  { n: 'Freelas', s: 'UpClinic · UpLicita · Jôjô Make', p: 'mar a jul 2026', k: 'freela', priv: PRIV, d: 'Três sistemas sob encomenda: SaaS clínico com painel de TV, gestão de licitações com IA e estoque e vendas de cosméticos.', tags: ['React', 'Supabase', 'Vitest'] },
+  { n: 'Freelas', s: 'UpClinic · UpLicita · Jôjô Make', p: 'mar a jul 2026', k: 'freela', priv: PRIV, d: 'Três sistemas sob encomenda: SaaS clínico com painel de TV, gestão de licitações com IA, estoque e vendas de cosméticos.', tags: ['React', 'Supabase', 'Vitest'] },
   { n: 'DARM Labs', s: 'líder de front-end', p: 'nov 2025 a jun 2026', k: 'P&D', priv: PRIV, d: 'Liderança técnica de front-end: arquitetura, componentização, Design System, code review e padrões de qualidade.', tags: ['liderança', 'Design System', 'code review'] },
   { n: 'MAESTRO', s: 'DARM Labs', p: 'jul 2024 a jul 2025', k: 'P&D', priv: PRIV, d: 'Front-end de uma plataforma que organiza requisitos, código, testes e documentação.', tags: ['Next.js', 'TypeScript', 'Vercel'] },
   { n: 'BookTrade', s: 'co-criador · PO e full stack', p: 'fev 2024 a mai 2026', k: 'projeto próprio', priv: PRIV, d: 'Compra, venda e troca de livros entre estudantes. Como PO e full stack, defini funcionalidades, fluxos e regras de negócio e desenvolvi a plataforma.', tags: ['produto', 'React', 'Spring Boot'] },
@@ -44,19 +44,26 @@ function fases() {
   EXP.forEach((e, i) => {
     const [x, y] = pos(i), atual = /hoje/.test(e.p) && e.k === 'emprego';
     tiles += `<g><rect x="${x}" y="${y}" width="${tw}" height="${th}" rx="10" fill="${C.card}" stroke="${atual ? '#4a4320' : C.cardEdge}"/>
-      <text class="m tf" x="${x + 12}" y="${y + 16}" style="font-size:9.5px" fill="${C.dim}">FASE ${N - i}</text>${e.priv ? cadeado(x + tw - 21, y + 24, '#5b616b', 0.9) : ''}
+      <text class="m tf" x="${x + 12}" y="${y + 16}" style="font-size:9.5px" fill="${C.dim}">FASE ${N - i}</text>${e.priv ? `<g class="lk">${cadeado(x + tw - 21, y + 24, '#5b616b', 0.9)}</g>` : ''}
       <text class="tn" x="${x + 12}" y="${y + 36}" style="font-size:15px;font-weight:700" fill="${C.ink}">${esc(e.n)}</text>
       <text class="m tp" x="${x + tw - 12}" y="${y + 16}" text-anchor="end" style="font-size:9.5px" fill="${atual ? C.y : C.dim}">${esc(e.p.replace(/([a-z]{3}) 20(\d\d)/g, '$1 $2'))}</text></g>`;
     const a = ini[i], b = a + dur[i];
     kf += `@keyframes p${i}{0%,${pct(Math.max(0, a - 0.01))}%{opacity:0;transform:translateX(10px)}${pct(a + 0.15)}%,${pct(b - 0.15)}%{opacity:1;transform:none}${pct(b)}%,100%{opacity:0;transform:translateX(-10px)}}`;
     if (i === 0) kf = kf.replace(`@keyframes p0{0%,0.00%{opacity:0;transform:translateX(10px)}`, `@keyframes p0{0%{opacity:0;transform:translateX(10px)}`);
     const px = 460, lines = wrap(e.d, 44), ty = 232 + lines.length * 22;
+    // sem sobretítulo: o período vai na linha do cargo (no celular, linha própria), em amarelo só na fase atual
+    const per = (p) => p.replace(/([a-z]{3}) 20(\d\d)/g, '$1 $2');
     const chip = (tx, txt, col, lock) => { const w = txt.length * 7.2 + 22 + (lock ? 16 : 0); return [w, `<rect x="${tx}" y="186" width="${w}" height="22" rx="11" fill="none" stroke="${C.cardEdge}"/>${lock ? cadeado(tx + 10, 190, col, 0.85) : ''}<text class="m" x="${tx + 11 + (lock ? 16 : 0)}" y="201" style="font-size:11px" fill="${col}">${esc(txt)}</text>`]; };
-    const [w1, c1] = chip(px, e.k, C.y, false), [, c2] = e.priv ? chip(px + w1 + 8, 'código privado', C.dim, true) : [0, ''];
+    // chip de tipo em tinta (DESIGN.md: o amarelo fica para recorde, fase atual e convite)
+    const [w1, c1] = chip(px, e.k, C.ink, false), [, c2] = e.priv ? chip(px + w1 + 8, 'código privado', C.dim, true) : [0, ''];
     panels += `<g class="pn${i === 0 ? ' pn0' : ''}" style="${i === 0 ? `animation:p0 ${T}s ${ESPERA}s infinite both,hd ${ESPERA + 0.3}s linear 1` : `animation-name:p${i}`}">
-      <text class="m pp" x="${px}" y="100" style="font-size:11px;letter-spacing:.12em" fill="${C.y}"><tspan class="fs">FASE ${N - i} DE ${N} · </tspan>${esc(e.p).toUpperCase()}</text>
       <text class="pt" x="${px - 2}" y="140" style="font-size:32px;font-weight:800;letter-spacing:-.03em" fill="${C.ink}">${esc(e.n)}</text>
-      <text class="m su" x="${px}" y="164" style="font-size:12px" fill="${C.dim}">${esc(e.s)}</text>
+      <text class="m su${e.s.length >= 24 ? ' sl' : ''}" x="${px}" y="164" style="font-size:12px" fill="${C.dim}">${esc(e.s)}<tspan class="pd"> · <tspan fill="${i === 0 ? C.y : C.dim}">${esc(per(e.p))}</tspan></tspan></text><text class="m sp" x="${px}" y="${e.s.length >= 24 ? 224 : 194}" style="font-size:25px" fill="${i === 0 ? C.y : C.dim}">${esc(per(e.p))}</text>${e.s.length >= 24 ? (() => {
+        // no celular (25 px) o cargo longo passaria da borda: quebra em duas linhas no "·" que equilibra melhor
+        const sep = e.s.includes(' · ') ? ' · ' : ' ', p = e.s.split(sep); let mel = null;
+        for (let k = 1; k < p.length; k++) { const a = p.slice(0, k).join(sep), z = p.slice(k).join(sep); if (!mel || Math.max(a.length, z.length) < Math.max(mel[0].length, mel[1].length)) mel = [a, z]; }
+        return `<text class="m su2" style="font-size:25px" fill="${C.dim}"><tspan x="${px}" y="164">${esc(mel[0])}</tspan><tspan x="${px}" y="194">${esc(mel[1])}</tspan></text>`;
+      })() : ''}
       <g class="ch">${c1}${c2}</g>
       <g class="ds">${lines.map((l, k) => `<text x="${px}" y="${238 + k * 22}" style="font-size:15px" fill="${C.muted}">${esc(l)}</text>`).join('')}</g>
       <g class="tg">${(() => { let tx = px, out = ''; e.tags.forEach((t) => { const w = t.length * 7.2 + 22; out += `<rect x="${tx}" y="${ty}" width="${w}" height="24" rx="12" fill="none" stroke="${C.cardEdge}"/><text class="m" x="${tx + 11}" y="${ty + 16}" style="font-size:11.5px" fill="${C.t}">${esc(t)}</text>`; tx += w + 8; }); return out; })()}</g>
@@ -82,10 +89,10 @@ function fases() {
   <g class="barra">${barra}</g>
   ${panels}
   <text class="m ft" x="28" y="${H - 22}" style="font-size:11px" fill="${C.dim}">3 anos em produtos web e SaaS</text>`;
-  const css = `@media (prefers-reduced-motion:reduce){.pn0{opacity:1!important;transform:none!important}}@media (max-width:500px){.tf,.tp,.ds,.tg,.ch,.hd,.ft,.fs{display:none}.tn{font-size:23px!important}.pt{font-size:46px!important}.pp{font-size:22px!important;letter-spacing:.02em!important}.su{font-size:22px!important}.gt{font-size:28px!important}.cur text,.tag{display:none}}.sg{animation-duration:${T}s;animation-iteration-count:infinite;animation-fill-mode:both;animation-delay:${ESPERA}s;animation-timing-function:linear;transform-box:fill-box;transform-origin:left center;transform:scaleX(0)}@media (prefers-reduced-motion:reduce){.barra{display:none}}.pn{opacity:0;animation-duration:${T}s;animation-iteration-count:infinite;animation-fill-mode:both;animation-delay:${ESPERA}s}.cur{animation:cur ${T}s ${ESPERA}s infinite;animation-timing-function:cubic-bezier(.5,0,.2,1)}${kf}@keyframes hd{0%,100%{opacity:1;transform:none}}.hs{transform-box:fill-box;transform-origin:left center;animation:hs ${+(ESPERA + dur[0]).toFixed(2)}s linear 1 both}@keyframes hs{0%{transform:scaleX(0);opacity:1}99.8%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}.cd{animation-name:cd;animation-duration:1s;animation-timing-function:linear;animation-iteration-count:1;animation-fill-mode:forwards}@keyframes cd{0%,99.9%{opacity:1}100%{opacity:0}}@media (max-width:500px){.cd{font-size:22px!important;transform:translateY(-26px)}}`;
+  const css = `.su2{display:none}@media (prefers-reduced-motion:reduce){.pn0{opacity:1!important;transform:none!important}}@media (max-width:720px){.lk{transform:translateX(4px)}.tf,.tp,.ds,.tg,.ch,.hd,.ft,.pd,.sl{display:none}text.sp{display:inline;transform:translateY(8px)}.su,.su2{transform:translateY(8px)}.su2{display:inline}.tn{font-size:25px!important}.pt{font-size:46px!important}.su{font-size:25px!important}.gt{font-size:28px!important}.cur text,.tag{display:none}}.sg{animation-duration:${T}s;animation-iteration-count:infinite;animation-fill-mode:both;animation-delay:${ESPERA}s;animation-timing-function:linear;transform-box:fill-box;transform-origin:left center;transform:scaleX(0)}@media (prefers-reduced-motion:reduce){.barra{display:none}}.sp{display:none}.pn{opacity:0;animation-duration:${T}s;animation-iteration-count:infinite;animation-fill-mode:both;animation-delay:${ESPERA}s}.cur{animation:cur ${T}s ${ESPERA}s infinite;animation-timing-function:cubic-bezier(.5,0,.2,1)}${kf}@keyframes hd{0%,100%{opacity:1;transform:none}}.hs{transform-box:fill-box;transform-origin:left center;animation:hs ${+(ESPERA + dur[0]).toFixed(2)}s linear 1 both}@keyframes hs{0%{transform:scaleX(0);opacity:1}99.8%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}.cd{animation-name:cd;animation-duration:1s;animation-timing-function:linear;animation-iteration-count:1;animation-fill-mode:forwards}@keyframes cd{0%,99.9%{opacity:1}100%{opacity:0}}@media (max-width:720px){.cd{font-size:25px!important;transform:translateY(-26px)}}`;
   return frame(W, H, `Trajetória do Emanoel Rodrigues em ${N} fases, de Lightera em 2024 até Qintess e PanicBoard em 2026`, body, css);
 }
 writeFileSync(join(here, '..', 'assets', 'fases.svg'), fases());
 // a mesma lista em texto, para o "Ver as fases com calma" do README
-writeFileSync(join(here, 'fases-lista.html'), `<ul>${EXP.map((e) => `<li><strong>${e.url ? `<a href="${e.url}">${esc(e.n)}</a>` : esc(e.n)}</strong> (${esc(e.s)}) · ${esc(e.p)}${e.priv ? ' · código privado' : ''}<br>${esc(e.d)}</li>`).join('')}</ul>`);
+writeFileSync(join(here, 'fases-lista.html'), `<ul>${EXP.map((e) => `<li><strong>${e.url ? `<a href="${e.url}">${esc(e.n)}</a>` : esc(e.n)}</strong> (${esc(e.s)}) · ${esc(e.p)}${e.priv ? ' · código privado' : ''}${e.demo ? ` · <a href="${e.demo}">ver ao vivo</a>` : ''}<br>${esc(e.d)}</li>`).join('')}</ul>`);
 console.log('fases.svg ok');
