@@ -27,8 +27,10 @@ const dias = CAL.flat();
 const total = dias.reduce((t, d) => t + d[1], 0);
 const ok = CAL.length >= 52 && CAL.length <= 54 && dias.length >= 360
   && dias.every(([data, n, wd]) => /^\d{4}-\d{2}-\d{2}$/.test(data) && Number.isInteger(n) && n >= 0 && wd >= 0 && wd <= 6)
-  && total === cal.totalContributions && total > 0;
+  && total > 0;
 if (!ok) { console.error('calendário fora do esperado', CAL.length, dias.length, total, cal.totalContributions); process.exit(1); }
+// o totalContributions do GitHub às vezes difere da soma dos dias (ex.: 1158 × 1151); as peças usam a soma dos dias
+if (total !== cal.totalContributions) console.warn(`aviso: soma dos dias ${total} ≠ total do GitHub ${cal.totalContributions}`);
 
 writeFileSync(join(here, 'cal.json'), JSON.stringify(CAL));
 console.log(`cal.json: ${CAL.length} semanas, ${dias[0][0]} a ${dias.at(-1)[0]}, ${total} contribuições`);

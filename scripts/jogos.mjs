@@ -407,7 +407,7 @@ function flappy() {
   // o pássaro, com a física do gênero: gravidade constante, cada batida de asa joga a velocidade para cima e o bico
   // acompanha a velocidade. O voo é planejado por busca em feixe: a cada 1/60 s ele bate asa ou não; caminhos que
   // encostam num cano são descartados e fica o mais centrado nos vãos, rente ao cano recorde (a raspada).
-  const G = 1500, VF = 380, R = 9, meia = (17 + 11) / v, DD = 1 / 60, SUB = 4, FEIXE = 400, MG = 6;
+  const G = 1500, VF = 380, R = 9, meia = (17 + 11) / v, DD = 1 / 60, SUB = 4, MG = 6;
   const tcs = Array.from({ length: N }, (_, i) => tm(tAt(i)));
   const yCimaVao = (i) => ground - bottomH[i] - gap, yCano = (i) => ground - bottomH[i];
   const noVao = (t) => { for (let i = 0; i < N; i++) { let d = (((t - tcs[i]) % T) + T) % T; if (d > T / 2) d -= T; if (Math.abs(d) <= meia) return i; } return null; };
@@ -418,7 +418,10 @@ function flappy() {
   const t0 = ((((tcs[iA] + (tcs[iB] < tcs[iA] ? tcs[iB] + T : tcs[iB])) / 2) % T) + T) % T, yS = gy(iB) + 35;
   const passosT = Math.round(T / DD), passosV = 2 * passosT + 120;
   const vaoEm = Array.from({ length: passosV * SUB + 1 }, (_, q) => noVao((t0 + (q * DD) / SUB) % T));
-  // voo contínuo de pouco mais de duas voltas
+  // voo contínuo de pouco mais de duas voltas. Se o feixe perder todos os caminhos (ex.: semana baixa logo depois do
+  // recorde pede um mergulho que os 400 melhores descartaram), tenta de novo com um feixe maior; nos dias que já
+  // passam com 400, o voo sai idêntico.
+  const voar = (FEIXE) => {
   let feixe = [{ y: yS, vy: -VF, ult: 0, custo: 0, pai: null, bateu: true }];
   for (let k = 0; k < passosV; k++) {
     const t = k * DD, melhores = new Map();
@@ -439,8 +442,13 @@ function flappy() {
       const ant = melhores.get(chave); if (!ant || custo < ant.custo) melhores.set(chave, n);
     }
     feixe = [...melhores.values()].sort((a, b) => a.custo - b.custo).slice(0, FEIXE);
-    if (!feixe.length) throw new Error(`o Flappy não achou voo possível em ${f2(t)} s`);
+    if (!feixe.length) return { t };
   }
+  return { feixe };
+  };
+  let feixe, falha;
+  for (const tam of [400, 1500, 5000]) { const r = voar(tam); if (r.feixe) { feixe = r.feixe; if (tam > 400) console.log(`  voo: feixe de 400 não bastou, achou com ${tam}`); break; } falha = r.t; }
+  if (!feixe) throw new Error(`o Flappy não achou voo possível em ${f2(falha)} s`);
   // a batida do instante k fica no estado criado na volta k do feixe; o estado inicial é a batida do começo
   const bat = [0]; { const ks = []; for (let s = feixe[0], k = passosV - 1; s.pai; s = s.pai, k--) if (s.bateu) ks.unshift(k); bat.push(...ks.map((k) => k * DD)); }
   const hs = [yS]; for (let j = 1; j < bat.length; j++) { const d = bat[j] - bat[j - 1]; hs.push(hs[j - 1] - VF * d + 0.5 * G * d * d); }
