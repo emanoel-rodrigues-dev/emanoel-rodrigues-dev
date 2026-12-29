@@ -17,7 +17,7 @@ const wrap = (s, n) => { const out = []; let line = ''; for (const w of s.split(
 const PRIV = true;
 const EXP = [
   { n: 'Qintess', s: 'Analista Desenvolvedor I', p: 'set 2026 até hoje', k: 'emprego', priv: PRIV, d: 'Desenvolvimento e evolução do aplicativo SEI.', tags: ['em andamento'] },
-  { n: 'Radar', demo: 'https://radar-de-vagas-demo.vercel.app', s: 'busca de vagas', p: 'dez 2026 até hoje', k: 'projeto próprio', priv: PRIV, d: 'Junta vagas de tecnologia, mostra de onde veio cada ponto da nota e monta o currículo na ordem que a vaga pede.', tags: ['Python', 'SQLite', 'JavaScript'] },
+  { n: 'Radar', demo: 'https://radar-de-vagas-demo.vercel.app', s: 'busca de vagas', p: 'dez 2026 até hoje', k: 'projeto próprio', priv: PRIV, d: 'Junta vagas de tecnologia, dá uma nota explicada a cada uma e adapta o currículo a cada vaga, sem inventar nada.', tags: ['Python', 'SQLite', 'JavaScript'] },
   { n: 'PanicBoard', url: 'https://github.com/emanoel-rodrigues-dev/panicboard', demo: 'https://emanoel-rodrigues-dev.github.io/panicboard/', s: 'código aberto', p: 'nov 2026', k: 'projeto próprio', priv: false, d: 'Quadro de demandas para quem toca vários projetos, que reage quando um prazo aperta.', tags: ['React', 'TypeScript', 'Supabase'] },
   { n: 'ACT', s: 'Analista de Suporte', p: 'ago a set 2026', k: 'emprego', priv: false, d: 'Analista de suporte em regime CLT, antes de entrar na Qintess.', tags: ['suporte'] },
   { n: 'APRECIA', s: 'DARM Labs · líder técnico', p: 'ago 2026', k: 'P&D', priv: PRIV, d: 'Precificação e recomendação de promoções para farmácias: arquitetura, dashboards, alertas e integrações.', tags: ['liderança', 'arquitetura', 'IA'] },
