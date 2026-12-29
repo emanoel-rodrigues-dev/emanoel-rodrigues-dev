@@ -1,9 +1,9 @@
 <a name="ficha"><img src="assets/ficha.svg" {{TAM:ficha.svg}} alt="Emanoel Rodrigues, desenvolvedor full stack com 3 anos de experiência em produtos web e SaaS. Habilidades: Python, FastAPI, React, Angular, Next.js, TypeScript, Java, Docker, Spring Boot, Supabase, WebSocket e Playwright. Formado em Análise e Desenvolvimento de Sistemas pelo IFCE. {{TOTAL}} contribuições no último ano. A foto alterna, como numa tela de seleção de jogo, entre ele e versões em desenho com traços de IA."></a>
 
-<a name="fases"><img src="assets/fases.svg" {{TAM:fases.svg}} alt="Trajetória em 11 fases, a atual primeiro e as outras da mais recente para a mais antiga: Qintess (analista desenvolvedor, desde set 2026), PanicBoard (projeto próprio, código aberto), ACT (analista de suporte), APRECIA (líder técnico), RHIA, Minha Grana, Freelas (UpClinic, UpLicita e Jôjô Make), DARM Labs (líder de front-end), MAESTRO, BookTrade (co-criador, PO e full stack) e Lightera (OSP, Event Handler e Insights). Código privado, exceto o PanicBoard. A lista completa está em texto logo abaixo."></a>
+<a name="fases"><img src="assets/fases.svg" {{TAM:fases.svg}} alt="Trajetória em 12 fases, a atual primeiro e as outras da mais recente para a mais antiga: Qintess (analista desenvolvedor, desde set 2026), Radar (busca de vagas, projeto próprio), PanicBoard (projeto próprio, código aberto), ACT (analista de suporte), APRECIA (líder técnico), RHIA, Minha Grana, Freelas (UpClinic, UpLicita e Jôjô Make), DARM Labs (líder de front-end), MAESTRO, BookTrade (co-criador, PO e full stack) e Lightera (OSP, Event Handler e Insights). Código privado, exceto o PanicBoard. A lista completa está em texto logo abaixo."></a>
 
 <details>
-<summary><b>Ver as fases com calma</b> · as 11, em texto</summary>
+<summary><b>Ver as fases com calma</b> · as 12, em texto</summary>
 
 {{FASES}}
 </details>

@@ -1,4 +1,4 @@
-// Escolha sua fase v2: 11 fases do currículo de 05/11, com período, tipo e cadeado nos projetos de código privado. Não depende dos dados; usa as fontes completas (tem "ô").
+// Escolha sua fase v2: 12 fases, as do currículo de 05/11 e os projetos próprios, com período, tipo e cadeado nos projetos de código privado. Não depende dos dados; usa as fontes completas (tem "ô").
 // Uso: node scripts/fases.mjs (grava assets/fases.svg e scripts/fases-lista.html, a lista em texto do README)
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -17,6 +17,7 @@ const wrap = (s, n) => { const out = []; let line = ''; for (const w of s.split(
 const PRIV = true;
 const EXP = [
   { n: 'Qintess', s: 'Analista Desenvolvedor I', p: 'set 2026 até hoje', k: 'emprego', priv: PRIV, d: 'Desenvolvimento e evolução do aplicativo SEI.', tags: ['em andamento'] },
+  { n: 'Radar', demo: 'https://radar-de-vagas-demo.vercel.app', s: 'busca de vagas', p: 'dez 2026 até hoje', k: 'projeto próprio', priv: PRIV, d: 'Junta vagas de tecnologia, mostra de onde veio cada ponto da nota e monta o currículo na ordem que a vaga pede.', tags: ['Python', 'SQLite', 'JavaScript'] },
   { n: 'PanicBoard', url: 'https://github.com/emanoel-rodrigues-dev/panicboard', demo: 'https://emanoel-rodrigues-dev.github.io/panicboard/', s: 'código aberto', p: 'nov 2026', k: 'projeto próprio', priv: false, d: 'Quadro de demandas para quem toca vários projetos, que reage quando um prazo aperta.', tags: ['React', 'TypeScript', 'Supabase'] },
   { n: 'ACT', s: 'Analista de Suporte', p: 'ago a set 2026', k: 'emprego', priv: false, d: 'Analista de suporte em regime CLT, antes de entrar na Qintess.', tags: ['suporte'] },
   { n: 'APRECIA', s: 'DARM Labs · líder técnico', p: 'ago 2026', k: 'P&D', priv: PRIV, d: 'Precificação e recomendação de promoções para farmácias: arquitetura, dashboards, alertas e integrações.', tags: ['liderança', 'arquitetura', 'IA'] },
@@ -90,7 +91,7 @@ function fases() {
   ${panels}
   <text class="m ft" x="28" y="${H - 22}" style="font-size:11px" fill="${C.dim}">3 anos em produtos web e SaaS</text>`;
   const css = `.su2{display:none}@media (prefers-reduced-motion:reduce){.pn0{opacity:1!important;transform:none!important}}@media (max-width:720px){.lk{transform:translateX(4px)}.tf,.tp,.ds,.tg,.ch,.hd,.ft,.pd,.sl{display:none}text.sp{display:inline;transform:translateY(8px)}.su,.su2{transform:translateY(8px)}.su2{display:inline}.tn{font-size:25px!important}.pt{font-size:46px!important}.su{font-size:25px!important}.gt{font-size:28px!important}.cur text,.tag{display:none}}.sg{animation-duration:${T}s;animation-iteration-count:infinite;animation-fill-mode:both;animation-delay:${ESPERA}s;animation-timing-function:linear;transform-box:fill-box;transform-origin:left center;transform:scaleX(0)}@media (prefers-reduced-motion:reduce){.barra{display:none}}.sp{display:none}.pn{opacity:0;animation-duration:${T}s;animation-iteration-count:infinite;animation-fill-mode:both;animation-delay:${ESPERA}s}.cur{animation:cur ${T}s ${ESPERA}s infinite;animation-timing-function:cubic-bezier(.5,0,.2,1)}${kf}@keyframes hd{0%,100%{opacity:1;transform:none}}.hs{transform-box:fill-box;transform-origin:left center;animation:hs ${+(ESPERA + dur[0]).toFixed(2)}s linear 1 both}@keyframes hs{0%{transform:scaleX(0);opacity:1}99.8%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}.cd{animation-name:cd;animation-duration:1s;animation-timing-function:linear;animation-iteration-count:1;animation-fill-mode:forwards}@keyframes cd{0%,99.9%{opacity:1}100%{opacity:0}}@media (max-width:720px){.cd{font-size:25px!important;transform:translateY(-26px)}}`;
-  return frame(W, H, `Trajetória do Emanoel Rodrigues em ${N} fases, de Lightera em 2024 até Qintess e PanicBoard em 2026`, body, css);
+  return frame(W, H, `Trajetória do Emanoel Rodrigues em ${N} fases, de Lightera em 2024 até Qintess, Radar e PanicBoard em 2026`, body, css);
 }
 writeFileSync(join(here, '..', 'assets', 'fases.svg'), fases());
 // a mesma lista em texto, para o "Ver as fases com calma" do README

@@ -193,4 +193,4 @@ Cantos suavemente arredondados: telas com 16 px, cartões, placas e botões com 
 - **Don't** usar rótulo mono em caixa alta espaçada como título de peça, nem rótulo acima de rótulo.
 - **Don't** pôr frutas, itens ou bônus que deem pontos que não são contribuições.
 - **Don't** usar mapa de linhas, foto em pixel art, nem texto com logos (recusados pelo dono).
-- **Don't** citar empresa, projeto ou formação que não esteja nas 11 fases ou na Ficha.
+- **Don't** citar empresa, projeto ou formação que não esteja nas 12 fases ou na Ficha.
